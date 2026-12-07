@@ -1,0 +1,26 @@
+STEP 06 - ONLINE PREVIEW (2026-12-07)
+
+WHERE IT IS
+  Website:          https://calm-yoga-app.web.app
+  Firebase project: calm-yoga (project id calm-yoga-app; "calm-yoga" was taken)
+  Plan:             Spark (free)
+  Code:             https://github.com/kudosGan/calm-yoga  (public)
+
+PUBLISH A NEW VERSION
+  firebase deploy --only hosting
+  This rebuilds from clean first (see "predeploy" in firebase.json). An
+  ordinary build after "flutter run" once left out the icons and manifest.
+
+SETTINGS (firebase.json)
+  - Search engines are asked not to list the preview (X-Robots-Tag: noindex).
+    Remove that header when the site is ready to be found.
+  - Pictures are kept by the browser for a day; everything else is rechecked,
+    so new versions show at once.
+
+CHECKED
+  Home page, icons, manifest and the QR page load from the live address.
+  Not tried: installing on a real phone.
+
+STILL A PRACTICE VERSION
+  Each visitor's data stays on their own device, and anyone can open the
+  teacher pages there. Do not invite real students yet.

@@ -13,6 +13,8 @@ DONE
            -> notes/step-04-teacher-profile.txt
   Step 03  Month and week calendar, 15-minute free trial, invitations,
            calendar reminders -> notes/step-03-calendar-trial-invitations.txt
+  Step 06  Preview online at https://calm-yoga-app.web.app
+           -> notes/step-06-online-preview.txt
 
 CURRENT STATE
   A working PRACTICE version. Data is stored on one device and there are no
@@ -29,7 +31,7 @@ REPOSITORY
   https://github.com/kudosGan/calm-yoga (branch main)
 
 NEXT
-  Step 06  Put the website online, then add a real server with real logins (see TODO_LATER.txt)
+  Step 07  Add a real server with real logins (see TODO_LATER.txt)
 
 HOW TO RUN
   flutter run -d chrome      (or: flutter run -d windows)

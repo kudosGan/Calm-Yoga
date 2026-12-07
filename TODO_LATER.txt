@@ -18,7 +18,8 @@ BEFORE REAL STUDENTS (must do)
 YOUR WORDS AND PICTURES
   - Teacher name and welcome text: lib/config.dart
   - Teacher's name, and a few lines about her training and classes.
-  - Put the website online (https) so the QR code works.
+  - Try "Install app" from the QR code on a real phone.
+  - Decide whether the GitHub repository should stay public.
   - A sharper, larger teacher photo for app store icons.
   - Change the app id (com.example.yoga_app) before publishing to stores.
 
