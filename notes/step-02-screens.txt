@@ -1,0 +1,27 @@
+STEP 02 - SCREENS
+
+PAGES
+  Home        temple picture with title, description with Enroll / Log in,
+              next 3 classes, two more pictures. Kept short on purpose.
+  Poses       23 same-size thumbnails in three groups, tap to enlarge,
+              then arrows / swipe / arrow keys go through all of them,
+              Back to Home button
+  Calendar    classes grouped by day, tap one to book
+  My classes  booked classes, join link, cancel booking, access messages
+  Admin       Classes: add, edit, cancel, paste link
+              Students: grant access, end date, block / unblock
+
+LOOK AND SPEED
+  - Menu at the bottom on phones, at the side from 700 px wide.
+  - No page animations.
+  - Home pictures: temple_lotus.jpg, gold_lotus.jpg, bronze_cobra.jpg
+    (made with Sjinn gpt-image-2).
+  - Poses page: assets/images/poses/ (supplied by the owner), small copies in
+    poses/thumbs/. Large ones load only on tap.
+  - All originals are kept in assets/images/library/ (see its README.txt).
+  - Each page loads only its own data.
+
+TESTS
+  test/rules_test.dart       access, booking, calendar rules
+  test/repository_test.dart  saving, permissions, capacity
+  test/widget_test.dart      three screen sizes, student and teacher journeys

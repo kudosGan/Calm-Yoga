@@ -1,0 +1,26 @@
+STEP 03 - CALENDAR, FREE TRIAL, INVITATIONS, REMINDERS
+
+CALENDAR
+  - Month and week use the same grid of day boxes (weeks start on Sunday).
+    The chosen day's classes are listed under the grid.
+  - Tap a class for details. Log in or enroll from there and come back to it.
+  - Booked students with access can join from the pop-up.
+  - Only upcoming classes are shown.
+
+FREE TRIAL (15 minutes)
+  - For visitors and for students still waiting for an invitation.
+  - Uses a SEPARATE trial link per class (Admin > Edit class). No link, no trial.
+  - Opens 10 minutes before class. One trial per device.
+  - IMPORTANT: the app cannot remove someone from a meeting. The meeting tool
+    must close the trial link after 15 minutes.
+
+INVITATION
+  - Admin > Students > Send invitation: gives access and opens an email draft.
+    The teacher presses send in their own email app.
+
+REMINDER
+  - "Remind me (Google Calendar)" adds the class to Google Calendar.
+  - The join link is not put in the calendar entry.
+
+TESTS
+  28 tests pass, flutter analyze is clean.

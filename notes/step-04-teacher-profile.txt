@@ -1,0 +1,8 @@
+STEP 04 - TEACHER PROFILE
+
+  - Home: see step 05 (photo in the corner of the main picture).
+  - Profile page (/teacher): large photo, philosophy, See classes, Back to Home.
+  - Quote and source are in lib/config.dart (Bhagavad Gita 6.5).
+  - Photos: assets/images/teacher/ is published. Spare originals are in
+    assets/images/library/teacher/ and are kept out of git.
+  - Her name is not set yet: change teacherName in lib/config.dart.

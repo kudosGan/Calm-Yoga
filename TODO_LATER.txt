@@ -1,0 +1,38 @@
+YOGA APP - TO DO LATER
+
+BEFORE REAL STUDENTS (must do)
+  - Real server and database, shared by all devices (for example Firebase or
+    Supabase). Write a new class that implements YogaRepository.
+  - Real logins with passwords or email links. Remove demoTeacherEmail.
+  - Enforce access and booking rules ON THE SERVER. Join links must only be
+    sent to students who are allowed to see them.
+  - Make booking atomic so two people cannot take the last place.
+  - Decide which time zone an access end date uses (now: the device's own).
+  - Add the Android INTERNET permission to android/app/src/main when the app
+    talks to a server.
+  - Privacy note for students (we keep name and email).
+  - Make Ekam close the free trial link after 15 minutes.
+  - Server must limit free trials (now: one per device, easy to reset).
+  - Send invitation emails from the server.
+
+YOUR WORDS AND PICTURES
+  - Teacher name and welcome text: lib/config.dart
+  - Teacher's name, and a few lines about her training and classes.
+  - Put the website online (https) so the QR code works.
+  - A sharper, larger teacher photo for app store icons.
+  - Change the app id (com.example.yoga_app) before publishing to stores.
+
+OPEN QUESTIONS
+  - Should blocking a student free their booked places? Now they keep them.
+  - Should cancelled classes disappear from the calendar? Now they show as
+    "Cancelled".
+
+LATER IDEAS
+  - Push notifications on phones (needs the server)
+  - Reminders for Apple and Outlook calendars (now: Google Calendar only)
+  - Reminders that include the join link
+  - Recurring weekly classes
+  - Time zones: class times already show in each viewer's own time zone.
+    Still to do: show the time zone name.
+  - Past classes history
+  - Remove a student

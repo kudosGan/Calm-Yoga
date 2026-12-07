@@ -1,0 +1,21 @@
+STEP 01 - SETUP AND RULES
+
+FOLDERS
+  lib/config.dart    words and settings to edit
+  lib/models/        class, student, user
+  lib/logic/         access, booking and calendar rules (no screen code)
+  lib/repository/    the only door to the data
+  lib/screens/       pages and dialogs
+  lib/ui/            theme, menu, shared widgets
+
+DECISIONS
+  - Screens talk only to YogaRepository, so a server can be added without
+    rewriting them.
+  - The folder is "repository", not "data", because .gitignore excludes data/.
+  - Join links are stored apart from classes. The public schedule never
+    includes them.
+  - New students are "waiting" until the teacher grants access.
+  - An end date is the LAST day of access.
+  - Students cannot book a class dated after their access ends.
+  - A class stays on My classes for 90 minutes after it starts.
+  - Packages: shared_preferences (saving), url_launcher (Join button).

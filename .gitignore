@@ -1,0 +1,86 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
+
+# Project rules: never commit these
+build/
+.dart_tool/
+.flutter-plugins*
+data/
+checkpoints/
+venv/
+.venv/
+pycache/
+__pycache__/
+*.pt
+*.pth
+
+# Firebase's local cache
+.firebase/
+firebase-debug.log
+
+# Keys, tokens and passwords
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+key.properties
+google-services.json
+GoogleService-Info.plist
+*serviceAccount*.json
+secrets.*
+.claude/settings.local.json
+
+# Other people's photos, kept on this PC for ideas only. Do not publish.
+assets/images/library/reference-only/
+
+# Spare personal photos of the teacher. Only the chosen one is published.
+assets/images/library/teacher/

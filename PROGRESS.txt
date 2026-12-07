@@ -1,0 +1,36 @@
+YOGA APP - PROGRESS
+
+Last updated: 2026-12-07
+
+DONE
+  Step 01  Project setup, booking / calendar / access rules, on-device storage
+           -> notes/step-01-setup-and-rules.txt
+  Step 02  Screens: Home, Calendar, Enroll, Log in, My classes, Admin
+           -> notes/step-02-screens.txt
+  Step 05  Teacher tab, logo and app icons, Get the app page with QR code
+           -> notes/step-05-logo-and-install.txt
+  Step 04  Teacher profile with photo and philosophy
+           -> notes/step-04-teacher-profile.txt
+  Step 03  Month and week calendar, 15-minute free trial, invitations,
+           calendar reminders -> notes/step-03-calendar-trial-invitations.txt
+
+CURRENT STATE
+  A working PRACTICE version. Data is stored on one device and there are no
+  passwords, so it is NOT ready for real students.
+
+CHECKED
+  flutter analyze: no issues
+  flutter test: 32 tests pass
+  Builds: web (Windows and Android last built before Step 02 pictures)
+  Not tried on a real phone
+  Not checked: iOS, macOS, Linux (cannot be built or run on this PC as set up)
+
+REPOSITORY
+  https://github.com/kudosGan/calm-yoga (branch main)
+
+NEXT
+  Step 06  Put the website online, then add a real server with real logins (see TODO_LATER.txt)
+
+HOW TO RUN
+  flutter run -d chrome      (or: flutter run -d windows)
+  Teacher log in: teacher@example.com
