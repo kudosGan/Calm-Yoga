@@ -31,6 +31,44 @@
 
   <title>Calm Yoga</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- For the Install button on the "Get the app" page. -->
+  <script>
+    (function () {
+      var offer = null;
+      var installed = false;
+      function changed() { window.dispatchEvent(new Event('yoga-install')); }
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        offer = event;
+        changed();
+      });
+      window.addEventListener('appinstalled', function () {
+        installed = true;
+        offer = null;
+        changed();
+      });
+      window.yogaInstallState = function () {
+        if (installed || navigator.standalone ||
+            window.matchMedia('(display-mode: standalone)').matches) {
+          return 'installed';
+        }
+        if (offer) return 'ready';
+        // Newer iPads say they are Macs, but have a touch screen.
+        var apple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+        return apple ? 'ios' : 'manual';
+      };
+      window.yogaInstall = async function () {
+        if (!offer) return;
+        var current = offer;
+        offer = null; // The browser lets each offer be used once.
+        await current.prompt();
+        await current.userChoice;
+        changed();
+      };
+    })();
+  </script>
 </head>
 <body>
   <!--

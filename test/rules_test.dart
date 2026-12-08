@@ -144,11 +144,11 @@ void main() {
     expect(address('file:///C:/app'), isNull);
     expect(
       address('https://yoga.example.com/#/install'),
-      'https://yoga.example.com/',
+      'https://yoga.example.com/#/install',
     );
     expect(
       address('http://localhost/', configured: 'https://a.example.com'),
-      'https://a.example.com',
+      'https://a.example.com#/install',
     );
   });
 

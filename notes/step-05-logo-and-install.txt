@@ -9,3 +9,11 @@ STEP 05 - LOGO, ICONS, TEACHER TAB, QR CODE
     lib/config.dart). The site is NOT online yet.
   - The Home teacher card from Step 04 was removed to keep Home short.
   - Package added: qr_flutter.
+
+UPDATE 2026-12-07: ONE-TAP INSTALL
+  The QR code now opens /#/install. Android, Chrome and Edge get an Install
+  button (web/index.html catches the browser offer; lib/ui/install/ shows it).
+  iPhone and iPad get the Share > Add to Home Screen steps, because Apple
+  allows no button. No website can install itself on scan alone.
+  Checked on the live site with Chrome posing as each phone; not yet on real
+  phones.

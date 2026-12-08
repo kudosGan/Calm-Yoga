@@ -4,6 +4,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../config.dart';
 import '../logic/install_address.dart';
 import '../ui/app_page.dart';
+import '../ui/install/install_prompt.dart';
 import '../ui/widgets.dart';
 
 const _steps = [
@@ -19,9 +20,52 @@ const _steps = [
   ),
 ];
 
-/// A QR code that opens the app on another device, and how to install it.
-class InstallScreen extends StatelessWidget {
+/// Install on this device, or scan the QR code to get it on another one.
+class InstallScreen extends StatefulWidget {
   const InstallScreen({super.key});
+
+  @override
+  State<InstallScreen> createState() => _InstallScreenState();
+}
+
+class _InstallScreenState extends State<InstallScreen> {
+  late final void Function() _stopListening;
+
+  @override
+  void initState() {
+    super.initState();
+    // The browser may offer to install a moment after the page opens.
+    _stopListening = onInstallChange(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _stopListening();
+    super.dispose();
+  }
+
+  List<Widget> _thisDevice() => switch (installState()) {
+    InstallState.ready => [
+      FilledButton.icon(
+        onPressed: install,
+        icon: const Icon(Icons.install_mobile),
+        label: const Text('Install $siteName'),
+      ),
+      const SizedBox(height: 24),
+    ],
+    InstallState.ios => const [
+      Message(
+        'To install on this iPhone or iPad: tap the Share button, then '
+        '"Add to Home Screen".',
+      ),
+      SizedBox(height: 24),
+    ],
+    InstallState.installed => const [
+      Message('$siteName is installed on this device.'),
+      SizedBox(height: 24),
+    ],
+    InstallState.manual => const [],
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -31,12 +75,13 @@ class InstallScreen extends StatelessWidget {
       route: '/install',
       children: [
         const Heading('Get the app'),
+        ..._thisDevice(),
         if (address == null)
           const Message(
             'The QR code will appear here once the website is online.',
           )
         else ...[
-          const Text('Scan this with your phone camera.'),
+          const Text('For another phone, scan this with its camera.'),
           const SizedBox(height: 12),
           Center(
             child: QrImageView(
