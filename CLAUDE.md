@@ -13,6 +13,9 @@ Flutter, one codebase for Android, iOS, web and desktop. Read `PROGRESS.txt` and
 - Keep the Home page short. Pose pictures live on the Poses page.
 - Light and fast: small images, load only what a page needs, no heavy animations, no unnecessary server requests.
 
+## Commits
+- Never add `Co-Authored-By`, contributor or "Generated with" lines to commit messages or pull requests.
+
 ## Save trigger
 When the user says "continue later", "let's do later", "do it later", "stop for today" or "save", do all of this without asking again:
 
