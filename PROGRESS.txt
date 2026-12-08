@@ -34,8 +34,16 @@ CHECKED
 REPOSITORY
   https://github.com/kudosGan/Calm-Yoga (branch main)
 
+SINCE STEP 07
+  - QR code opens a one-tap Install button (notes/step-05)
+  - Teacher can add classes from the calendar; two samples show while the
+    schedule is empty (notes/step-03)
+
+STOPPED HERE (2026-12-07). Everything is published and pushed.
+
 NEXT
-  Step 08  Set up the teacher account and try it on phones
+  Step 08  Set up the teacher account (notes/step-07), add the first real class
+           and try it on phones
 
 HOW TO RUN
   flutter run -d chrome --dart-define-from-file=firebase_keys.json

@@ -7,6 +7,8 @@ BEFORE REAL STUDENTS (must do)
   - Write a fuller privacy note, and decide how a student's data is deleted
     when they ask.
   - Keep a safe copy of firebase_keys.json.
+  - Add the first real classes, then set showSampleClasses to false in
+    lib/config.dart.
 
 SERVER, LATER
   - Confirm students' email addresses. Now anyone can enroll with any address,
