@@ -15,24 +15,28 @@ DONE
            calendar reminders -> notes/step-03-calendar-trial-invitations.txt
   Step 06  Preview online at https://calm-yoga-app.web.app
            -> notes/step-06-online-preview.txt
+  Step 07  Real server and logins with Firebase
+           -> notes/step-07-server-and-logins.txt
 
 CURRENT STATE
-  A working PRACTICE version. Data is stored on one device and there are no
-  passwords, so it is NOT ready for real students.
+  Real logins and a shared database are live at https://calm-yoga-app.web.app
+  Still to do before inviting students: name the teacher account (see
+  notes/step-07-server-and-logins.txt) and try it once with a real phone.
 
 CHECKED
   flutter analyze: no issues
   flutter test: 32 tests pass
-  Builds: web (Windows and Android last built before Step 02 pictures)
+  node tool/server_check.mjs: 43 server checks pass
+  Builds: web and Android (Windows last built before the server was added)
   Not tried on a real phone
   Not checked: iOS, macOS, Linux (cannot be built or run on this PC as set up)
 
 REPOSITORY
-  https://github.com/kudosGan/calm-yoga (branch main)
+  https://github.com/kudosGan/Calm-Yoga (branch main)
 
 NEXT
-  Step 07  Add a real server with real logins (see TODO_LATER.txt)
+  Step 08  Set up the teacher account and try it on phones
 
 HOW TO RUN
-  flutter run -d chrome      (or: flutter run -d windows)
-  Teacher log in: teacher@example.com
+  flutter run -d chrome --dart-define-from-file=firebase_keys.json
+  Practice version: flutter run -d chrome   (teacher: teacher@example.com)

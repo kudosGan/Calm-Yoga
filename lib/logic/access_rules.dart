@@ -1,4 +1,4 @@
-/// Who is allowed in. A server must apply these same rules when we add one.
+/// Who is allowed in. firestore.rules applies these same rules on the server.
 library;
 
 import '../models/student.dart';

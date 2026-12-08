@@ -6,6 +6,7 @@ import '../config.dart';
 import '../logic/access_rules.dart';
 import '../logic/booking_rules.dart';
 import '../logic/calendar.dart';
+import '../logic/class_rules.dart';
 import '../logic/trial_rules.dart';
 import '../models/student.dart';
 import '../models/yoga_class.dart';
@@ -57,7 +58,14 @@ class LocalRepository implements YogaRepository {
   // Accounts
 
   @override
-  Future<void> enroll({required String name, required String email}) async {
+  bool get isPractice => true;
+
+  @override
+  Future<void> enroll({
+    required String name,
+    required String email,
+    String password = '',
+  }) async {
     final cleanName = name.trim();
     final cleanEmail = email.trim().toLowerCase();
     if (cleanName.isEmpty) throw const YogaException('Please enter your name.');
@@ -76,7 +84,7 @@ class LocalRepository implements YogaRepository {
   }
 
   @override
-  Future<void> logIn(String email) async {
+  Future<void> logIn(String email, [String password = '']) async {
     final cleanEmail = email.trim().toLowerCase();
     if (cleanEmail == demoTeacherEmail) {
       _user.value = _teacher;
@@ -90,6 +98,11 @@ class LocalRepository implements YogaRepository {
       _user.value = AppUser(id: student.id, name: student.name);
     }
     await _save();
+  }
+
+  @override
+  Future<void> resetPassword(String email) async {
+    throw const YogaException('The practice version has no passwords.');
   }
 
   @override
@@ -213,29 +226,18 @@ class LocalRepository implements YogaRepository {
     String trialLink = '',
   }) async {
     _requireTeacher();
-    if (title.trim().isEmpty) {
-      throw const YogaException('Please enter a title.');
-    }
-    if (capacity < 1) {
-      throw const YogaException('Capacity must be at least 1.');
-    }
     final old = id == null ? null : _findClass(id);
-    final booked = old == null ? 0 : _bookedCount(old.id);
-    if (capacity < booked) {
-      throw YogaException(
-        '$booked students have booked, so capacity cannot be lower.',
-      );
-    }
-    // An unchanged time may be in the past (fixing the link during a class).
-    final timeChanged = old == null || !old.start.isAtSameMomentAs(start);
-    if (timeChanged && !start.isAfter(_now())) {
-      throw const YogaException('Please choose a time in the future.');
-    }
-    if (trialLink.trim().isNotEmpty && trialLink.trim() == joinLink.trim()) {
-      throw const YogaException(
-        'The free trial needs its own link, not the class join link.',
-      );
-    }
+    final problem = classProblem(
+      title: title,
+      start: start,
+      oldStart: old?.start,
+      capacity: capacity,
+      booked: old == null ? 0 : _bookedCount(old.id),
+      joinLink: joinLink,
+      trialLink: trialLink,
+      now: _now(),
+    );
+    if (problem != null) throw YogaException(problem);
     final classId = old?.id ?? _newId();
     _classes[classId] = YogaClass(
       id: classId,

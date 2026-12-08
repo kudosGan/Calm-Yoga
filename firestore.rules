@@ -1,0 +1,156 @@
+// The server's locks. They apply the same rules as lib/logic, so nobody can get
+// around them by changing the app. Test them with tool/server_check.dart.
+//
+// teachers/{uid}                  added by hand in the Firebase console
+// students/{uid}                  name, email and access
+// students/{uid}/bookings/{class}
+// classes/{class}                 public schedule, never any links
+// classes/{class}/private/join    the class link
+// classes/{class}/private/trial   the free trial link
+// trials/{uid}                    the one free trial a person has started
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isMe(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function isTeacher() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/teachers/$(request.auth.uid));
+    }
+    function studentPath(uid) {
+      return /databases/$(database)/documents/students/$(uid);
+    }
+    function classPath(id) {
+      return /databases/$(database)/documents/classes/$(id);
+    }
+    function bookingPath(uid, classId) {
+      return /databases/$(database)/documents/students/$(uid)/bookings/$(classId);
+    }
+
+    // accessUntil is the moment after the last day of access, or null.
+    function covers(student, time) {
+      return student.accessUntil == null || time < student.accessUntil;
+    }
+    function isActive(student) {
+      return student.accessGranted && !student.blocked
+        && covers(student, request.time);
+    }
+
+    // Free trials: visitors, and students who are still waiting to be invited.
+    function mayHaveTrial() {
+      return signedIn() && !isTeacher()
+        && (exists(studentPath(request.auth.uid))
+          ? !get(studentPath(request.auth.uid)).data.accessGranted
+            && !get(studentPath(request.auth.uid)).data.blocked
+          : request.auth.token.firebase.sign_in_provider == 'anonymous');
+    }
+
+    function mayJoin(classId) {
+      let student = get(studentPath(request.auth.uid)).data;
+      let yogaClass = get(classPath(classId)).data;
+      return signedIn()
+        && exists(bookingPath(request.auth.uid, classId))
+        && isActive(student)
+        && !yogaClass.cancelled
+        && covers(student, yogaClass.start);
+    }
+
+    function trialIsRunning(classId) {
+      let trial = get(/databases/$(database)/documents/trials/$(request.auth.uid)).data;
+      let yogaClass = get(classPath(classId)).data;
+      return mayHaveTrial()
+        && trial.classId == classId
+        && !yogaClass.cancelled
+        && (request.time < trial.startedAt + duration.value(15, 'm')
+          || request.time < yogaClass.start + duration.value(15, 'm'));
+    }
+
+    match /teachers/{uid} {
+      allow get: if isMe(uid);
+    }
+
+    match /students/{uid} {
+      allow get: if isMe(uid) || isTeacher();
+      allow list: if isTeacher();
+      // Anyone may enroll, but only as someone still waiting for access.
+      allow create: if isMe(uid)
+        && request.resource.data.keys().hasOnly(
+          ['name', 'email', 'accessGranted', 'blocked', 'accessEnds', 'accessUntil'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.accessGranted == false
+        && request.resource.data.blocked == false
+        && request.resource.data.accessEnds == null
+        && request.resource.data.accessUntil == null;
+      allow update: if isTeacher()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+          ['accessGranted', 'blocked', 'accessEnds', 'accessUntil']);
+
+      match /bookings/{classId} {
+        allow read: if isMe(uid) || isTeacher();
+        // A booking and the class's count always change together.
+        allow create: if isMe(uid)
+          && isActive(get(studentPath(uid)).data)
+          && !get(classPath(classId)).data.cancelled
+          && get(classPath(classId)).data.start > request.time
+          && covers(get(studentPath(uid)).data, get(classPath(classId)).data.start)
+          && request.resource.data.keys().hasOnly(['bookedAt'])
+          && getAfter(classPath(classId)).data.bookedCount
+            == get(classPath(classId)).data.bookedCount + 1;
+        allow delete: if isMe(uid)
+          && getAfter(classPath(classId)).data.bookedCount
+            == get(classPath(classId)).data.bookedCount - 1;
+      }
+    }
+
+    match /classes/{classId} {
+      function onlyMyBookingCounted() {
+        let mine = bookingPath(request.auth.uid, classId);
+        let step = request.resource.data.bookedCount - resource.data.bookedCount;
+        return signedIn()
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['bookedCount'])
+          && ((step == 1 && !exists(mine) && existsAfter(mine)
+              && request.resource.data.bookedCount <= resource.data.capacity)
+            || (step == -1 && exists(mine) && !existsAfter(mine)));
+      }
+
+      allow read: if true;
+      allow create: if isTeacher()
+        && request.resource.data.bookedCount == 0
+        && request.resource.data.capacity >= 1;
+      allow update: if (isTeacher()
+          && request.resource.data.bookedCount == resource.data.bookedCount
+          && request.resource.data.capacity >= resource.data.bookedCount
+          && request.resource.data.capacity >= 1)
+        || onlyMyBookingCounted();
+
+      match /private/{name} {
+        allow write: if isTeacher();
+        allow get: if isTeacher()
+          || (name == 'join' && mayJoin(classId))
+          || (name == 'trial' && trialIsRunning(classId));
+      }
+    }
+
+    // One per person, started around class time, never changed.
+    match /trials/{uid} {
+      allow get: if isMe(uid);
+      allow create: if isMe(uid) && mayHaveTrial()
+        && request.resource.data.keys().hasOnly(['classId', 'startedAt'])
+        && request.resource.data.startedAt == request.time
+        && get(classPath(request.resource.data.classId)).data.hasTrial
+        && !get(classPath(request.resource.data.classId)).data.cancelled
+        && request.time >= get(classPath(request.resource.data.classId)).data.start
+          - duration.value(10, 'm')
+        && request.time < get(classPath(request.resource.data.classId)).data.start
+          + duration.value(90, 'm');
+    }
+  }
+}

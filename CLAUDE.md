@@ -6,7 +6,8 @@ Flutter, one codebase for Android, iOS, web and desktop. Read `PROGRESS.txt` and
 - Keep booking, calendar and access logic (`lib/logic`, `lib/repository`) separate from screens. Keep code simple.
 - Run `flutter analyze` and `flutter test` before each save.
 - Keep `PROGRESS.txt`, `TODO_LATER.txt` and a notes file per step in `notes/`.
-- Blocked or expired students cannot book or see join links.
+- Blocked or expired students cannot book or see join links. `firestore.rules` enforces this on the server; change it together with `lib/logic` and run `node tool/server_check.mjs`.
+- `firebase_keys.json` is never committed.
 - The join link is a plain text field. Do not hard-code Ekam (the name lives only in `lib/config.dart`).
 - One menu (Home, Calendar, Poses, Teacher, My classes, Admin) on every page; at most two taps to any page.
 - Calm look, simple wording, large buttons, readable text and good contrast.

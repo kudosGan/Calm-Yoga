@@ -74,6 +74,7 @@ firebase-debug.log
 *.key
 key.properties
 google-services.json
+firebase_keys.json
 GoogleService-Info.plist
 *serviceAccount*.json
 secrets.*

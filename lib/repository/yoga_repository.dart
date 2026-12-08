@@ -40,13 +40,23 @@ class TrialInfo {
   final DateTime? ends;
 }
 
-/// The only door between the screens and the data. To add a real server,
-/// write another class that implements this; the screens stay the same.
+/// The only door between the screens and the data. FirebaseRepository is the
+/// real server; LocalRepository is the practice version.
 abstract class YogaRepository {
   ValueListenable<AppUser?> get user;
 
-  Future<void> enroll({required String name, required String email});
-  Future<void> logIn(String email);
+  /// True when data stays on this one device and there are no passwords.
+  bool get isPractice;
+
+  Future<void> enroll({
+    required String name,
+    required String email,
+    String password = '',
+  });
+  Future<void> logIn(String email, [String password = '']);
+
+  /// Emails a link for choosing a new password.
+  Future<void> resetPassword(String email);
   Future<void> logOut();
 
   /// Public schedule. Never contains join links.

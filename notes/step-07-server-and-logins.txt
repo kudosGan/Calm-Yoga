@@ -1,0 +1,46 @@
+STEP 07 - REAL SERVER AND LOGINS (2026-12-07)
+
+WHAT IT IS
+  Firebase project calm-yoga-app, free Spark plan.
+  - Logins: email and password (visitors on a free trial get a nameless login)
+  - Database: Firestore in us-east1 (cannot be moved), delete protection on
+  - Locks: firestore.rules
+
+MAKE THE TEACHER (once)
+  1. The teacher opens https://calm-yoga-app.web.app and taps Enroll.
+  2. Firebase console > Authentication > Users: copy that person's User UID.
+  3. Firebase console > Firestore Database > Start collection
+       Collection ID: teachers
+       Document ID:   the User UID
+       (no fields needed; add any one if the console insists)
+  4. The teacher logs out and logs in again. The Admin page now works.
+
+KEYS
+  firebase_keys.json holds the app's Firebase settings. It is NOT in git. Keep
+  a copy. firebase_keys.example.json lists what goes in it; the values are in
+  the console under Project settings > Your apps.
+  Without it the app runs as the practice version.
+
+COMMANDS
+  Run:      flutter run -d chrome --dart-define-from-file=firebase_keys.json
+  Practice: flutter run -d chrome
+  Check the server rules on this PC (nothing online is touched):
+            node tool/server_check.mjs
+  Publish site:  firebase deploy --only hosting
+  Publish rules: firebase deploy --only firestore,auth
+  In firebase.json write build options with a space, not "=": on Windows the
+  command is otherwise skipped.
+
+CODE
+  lib/repository/firebase_repository.dart  the real server
+  lib/repository/firebase_setup.dart       reads the keys at build time
+  lib/repository/local_repository.dart     practice version, used by the tests
+  If you change access, booking or trial rules, change firestore.rules too
+  (it has its own copy of the 10, 15 and 90 minute times).
+
+CHECKED
+  node tool/server_check.mjs: 43 checks pass
+  Live: visitors can read the schedule, cannot list students or become teacher;
+  Enroll page loads with a password box
+  Android debug build succeeds (not tried on a phone)
+  Not tried: Windows, iOS and macOS builds with Firebase; a real email reset

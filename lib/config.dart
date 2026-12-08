@@ -32,5 +32,5 @@ const trialLength = Duration(minutes: 15);
 const trialEarlyEntry = Duration(minutes: 10);
 
 /// Practice version only: logging in with this email opens the teacher pages.
-/// A real server with passwords must replace this before going live.
+/// With the real server, the teacher is whoever is listed in "teachers" there.
 const demoTeacherEmail = 'teacher@example.com';

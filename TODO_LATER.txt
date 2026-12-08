@@ -1,19 +1,20 @@
 YOGA APP - TO DO LATER
 
 BEFORE REAL STUDENTS (must do)
-  - Real server and database, shared by all devices (for example Firebase or
-    Supabase). Write a new class that implements YogaRepository.
-  - Real logins with passwords or email links. Remove demoTeacherEmail.
-  - Enforce access and booking rules ON THE SERVER. Join links must only be
-    sent to students who are allowed to see them.
-  - Make booking atomic so two people cannot take the last place.
-  - Decide which time zone an access end date uses (now: the device's own).
-  - Add the Android INTERNET permission to android/app/src/main when the app
-    talks to a server.
-  - Privacy note for students (we keep name and email).
+  - Make the teacher account (notes/step-07-server-and-logins.txt).
+  - Try enroll, invite, book, join and "Forgot password" on real phones.
   - Make Ekam close the free trial link after 15 minutes.
-  - Server must limit free trials (now: one per device, easy to reset).
-  - Send invitation emails from the server.
+  - Write a fuller privacy note, and decide how a student's data is deleted
+    when they ask.
+  - Keep a safe copy of firebase_keys.json.
+
+SERVER, LATER
+  - Confirm students' email addresses. Now anyone can enroll with any address,
+    so invite only people you know.
+  - Free trials: clearing the browser gives another one. Firebase App Check or
+    a server function could limit this and stop fake sign-ups.
+  - Send invitation emails from the server (needs the paid Blaze plan).
+  - Access end dates stop at midnight where the teacher was when setting them.
 
 YOUR WORDS AND PICTURES
   - Teacher name and welcome text: lib/config.dart
