@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../config.dart';
+import '../logic/samples.dart';
 import '../models/student.dart';
 import '../models/yoga_class.dart';
 import '../ui/app_page.dart';
@@ -26,10 +27,10 @@ class HomeScreen extends StatelessWidget {
         Loader<List<ClassListing>>(
           load: repository.upcomingClasses,
           builder: (context, classes, _) {
-            final next = classes
-                .where((c) => !c.yogaClass.cancelled)
-                .take(3)
-                .toList();
+            final next = orSamples(
+              classes,
+              DateTime.now(),
+            ).where((c) => !c.yogaClass.cancelled).take(3).toList();
             if (next.isEmpty) {
               return const Message('No classes are scheduled yet.');
             }

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../logic/calendar.dart';
+import '../logic/samples.dart';
+import '../models/student.dart';
 import '../models/yoga_class.dart';
 import '../ui/app_page.dart';
 import '../ui/app_scope.dart';
 import '../ui/widgets.dart';
 import 'class_dialog.dart';
+import 'class_form.dart';
 
 class CalendarScreen extends StatelessWidget {
   const CalendarScreen({super.key});
@@ -23,8 +26,10 @@ class CalendarScreen extends StatelessWidget {
         // One request; moving between months and weeks needs no more.
         Loader<List<ClassListing>>(
           load: repository.upcomingClasses,
-          builder: (context, classes, reload) =>
-              _Schedule(classes: classes, reload: reload),
+          builder: (context, classes, reload) => _Schedule(
+            classes: orSamples(classes, DateTime.now()),
+            reload: reload,
+          ),
         ),
       ],
     );
@@ -55,6 +60,15 @@ class _ScheduleState extends State<_Schedule> {
     await showDialog<void>(
       context: context,
       builder: (_) => ClassDialog(listing),
+    );
+    widget.reload();
+  }
+
+  Future<void> _addClass() async {
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => ClassForm(day: _selected),
     );
     widget.reload();
   }
@@ -130,6 +144,22 @@ class _ScheduleState extends State<_Schedule> {
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 8),
+        // The teacher can plan from here. Past days take no new classes.
+        ValueListenableBuilder<AppUser?>(
+          valueListenable: AppScope.of(context).user,
+          builder: (context, user, _) =>
+              user?.isTeacher == true &&
+                  !_selected.isBefore(dayOf(DateTime.now()))
+              ? Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: FilledButton.icon(
+                    onPressed: _addClass,
+                    icon: const Icon(Icons.add),
+                    label: const Text('Add class on this day'),
+                  ),
+                )
+              : const SizedBox.shrink(),
+        ),
         if (byDay[_selected] == null) const Message('No classes on this day.'),
         for (final listing in byDay[_selected] ?? <ClassListing>[])
           ClassCard(listing, onTap: () => _open(listing)),

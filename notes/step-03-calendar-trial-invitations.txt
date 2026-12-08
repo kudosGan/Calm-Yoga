@@ -24,3 +24,10 @@ REMINDER
 
 TESTS
   28 tests pass, flutter analyze is clean.
+
+UPDATE 2026-12-07: PLANNING FROM THE CALENDAR
+  - Logged in as teacher, the calendar has "Add class on this day".
+    Edit and cancel stay on the Admin page.
+  - While nothing is scheduled, two marked samples show (lib/logic/samples.dart).
+    They are not saved and cannot be booked. Turn off with showSampleClasses
+    in lib/config.dart.

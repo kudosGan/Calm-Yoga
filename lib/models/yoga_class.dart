@@ -21,6 +21,9 @@ class YogaClass {
   final String description;
   final bool cancelled;
 
+  /// An example shown while nothing is scheduled (see logic/samples.dart).
+  bool get isSample => id.startsWith('sample-');
+
   YogaClass copyWith({bool? cancelled}) => YogaClass(
     id: id,
     title: title,

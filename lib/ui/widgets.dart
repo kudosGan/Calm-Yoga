@@ -120,7 +120,9 @@ class ClassCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
     final c = listing.yogaClass;
-    final spots = c.cancelled
+    final spots = c.isSample
+        ? 'Example only'
+        : c.cancelled
         ? 'Cancelled'
         : listing.isBooked
         ? 'You are booked'

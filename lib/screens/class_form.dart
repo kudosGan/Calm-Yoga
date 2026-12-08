@@ -5,11 +5,13 @@ import '../models/yoga_class.dart';
 import '../ui/app_scope.dart';
 import '../ui/widgets.dart';
 
-/// Add a class, or edit the one in [listing].
+/// Add a class, or edit the one in [listing]. A new class starts on [day] if
+/// given, otherwise tomorrow.
 class ClassForm extends StatefulWidget {
-  const ClassForm({super.key, this.listing});
+  const ClassForm({super.key, this.listing, this.day});
 
   final ClassListing? listing;
+  final DateTime? day;
 
   @override
   State<ClassForm> createState() => _ClassFormState();
@@ -24,12 +26,14 @@ class _ClassFormState extends State<ClassForm> {
   late final _trialLink = TextEditingController(
     text: widget.listing?.trialLink,
   );
-  late DateTime _start = _old?.start.toLocal() ?? _tomorrowMorning();
+  late DateTime _start = _old?.start.toLocal() ?? _morning(widget.day);
   bool _busy = false;
 
-  static DateTime _tomorrowMorning() {
+  static DateTime _morning(DateTime? day) {
     final now = DateTime.now();
-    return DateTime(now.year, now.month, now.day + 1, 9);
+    return day == null
+        ? DateTime(now.year, now.month, now.day + 1, 9)
+        : DateTime(day.year, day.month, day.day, 9);
   }
 
   @override

@@ -212,4 +212,41 @@ void main() {
     expect(find.text('Android'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('an empty schedule shows two samples nobody can book', (
+    tester,
+  ) async {
+    setSize(tester, sizes['phone']!);
+    final repository = await LocalRepository.open(
+      MemoryStorage(),
+      addSampleClasses: false,
+    );
+    await tester.pumpWidget(YogaApp(repository: repository));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Sample:'), findsNWidgets(2));
+
+    await tap(tester, menu('Calendar'));
+    await tap(tester, find.textContaining('Sample: Gentle').last);
+    await tap(tester, find.textContaining('Sample: Gentle').last);
+    expect(find.textContaining('This is a sample'), findsOneWidget);
+    expect(find.text('Book this class'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('only the teacher can add a class from the calendar', (
+    tester,
+  ) async {
+    setSize(tester, sizes['phone']!);
+    final repository = await pumpApp(tester);
+    await tap(tester, menu('Calendar'));
+    expect(find.text('Add class on this day'), findsNothing);
+
+    await repository.logIn(demoTeacherEmail);
+    await tester.pumpAndSettle();
+    await tap(tester, find.text('Add class on this day'));
+    await tester.enterText(find.widgetWithText(TextField, 'Title'), 'Sunrise');
+    await tap(tester, find.text('Save'));
+    expect(find.textContaining('Sunrise'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
 }

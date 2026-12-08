@@ -25,7 +25,7 @@ CURRENT STATE
 
 CHECKED
   flutter analyze: no issues
-  flutter test: 32 tests pass
+  flutter test: 34 tests pass
   node tool/server_check.mjs: 43 server checks pass
   Builds: web and Android (Windows last built before the server was added)
   Not tried on a real phone

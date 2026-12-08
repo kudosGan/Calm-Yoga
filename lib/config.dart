@@ -20,6 +20,10 @@ const welcomeText =
     'Gentle online yoga classes with $teacherName, for every body and every '
     'level. Enroll, pick a class from the calendar and join from home.';
 
+/// Show two marked examples while no class is scheduled. Set to false once the
+/// real schedule is running.
+const showSampleClasses = true;
+
 /// The online meeting tool. It is only a label: each class has its own plain
 /// join link, so you can change tools without changing any code.
 const meetingToolName = 'Ekam';

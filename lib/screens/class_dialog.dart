@@ -207,7 +207,9 @@ class _ClassDialogState extends State<ClassDialog> {
             ),
             const SizedBox(height: 4),
             Text(
-              c.cancelled
+              c.isSample
+                  ? 'Example only'
+                  : c.cancelled
                   ? 'Cancelled'
                   : '${widget.listing.spotsLeft} of ${c.capacity} places left',
             ),
@@ -216,20 +218,26 @@ class _ClassDialogState extends State<ClassDialog> {
               Text(c.description),
             ],
             const SizedBox(height: 12),
-            Loader<_Options>(
-              key: ValueKey(_version),
-              load: _load,
-              builder: (context, options, _) => Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (final widget in _actions(options))
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: widget,
-                    ),
-                ],
+            if (c.isSample)
+              const Message(
+                'This is a sample to show how classes look. Real classes '
+                'appear here once your teacher adds them.',
+              )
+            else
+              Loader<_Options>(
+                key: ValueKey(_version),
+                load: _load,
+                builder: (context, options, _) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final widget in _actions(options))
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: widget,
+                      ),
+                  ],
+                ),
               ),
-            ),
           ],
         ),
       ),
